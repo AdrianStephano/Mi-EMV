@@ -1,0 +1,31 @@
+services:
+  dotnet-app:
+    image: mcr.microsoft.com/dotnet/sdk:8.0
+    container_name: dotnet-dev-container
+    volumes:
+      - ..:/workspaces/project:cached
+    working_dir: /workspaces/project
+    # Mantiene el contenedor vivo para que VS Code se conecte
+    command: sleep infinity
+    networks:
+      - backend
+
+  sql-db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sql-server-2022
+    ports:
+      - "1433:1433"
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=SecurePassword2026!
+    volumes:
+      - mssql-data:/var/opt/mssql
+    networks:
+      - backend
+
+networks:
+  backend:
+    driver: bridge
+
+volumes:
+  mssql-data:

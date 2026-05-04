@@ -1,0 +1,25 @@
+{
+    "name": "C# .NET 8 Dev Environment",
+    "dockerComposeFile": "../docker-compose.yml",
+    "service": "dotnet-app",
+    "workspaceFolder": "/workspaces/project",
+    
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-dotnettools.csdevkit",
+                "ms-vscode.cpptools",
+                "ms-mssql.mssql" // Recomendada extra para gestionar SQL desde VS Code
+            ],
+            "settings": {
+                "dotnet.server.useOmnisharp": false
+            }
+        }
+    },
+
+    // Comenta la siguiente línea si prefieres que los contenedores se detengan al cerrar VS Code
+    "shutdownAction": "none",
+    
+    // Usuario por defecto en la imagen SDK de Microsoft
+    "remoteUser": "root"
+}
